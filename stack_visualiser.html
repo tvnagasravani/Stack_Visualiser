@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Stack Operations Demo</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: Poppins, sans-serif;
+    background: #f4f6f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .main {
+    width: 420px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+
+  h2 { margin-bottom: 15px; font-size: 22px; }
+
+  input {
+    width: 70%;
+    padding: 8px;
+    border: 2px solid #333;
+    border-radius: 6px;
+    font-size: 16px;
+  }
+
+  button {
+    width: 80%;
+    margin-top: 12px;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #333;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover { background: black; }
+
+  .stack-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  #stack {
+    width: 120px;
+    min-height: 260px;
+    border: 3px solid #222;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+
+  .block {
+    width: 100px;
+    height: 32px;
+    border: 2px solid #222;
+    border-radius: 5px;
+    margin: 6px 0;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(15px);
+    animation: pushAnim 0.3s forwards;
+  }
+
+  @keyframes pushAnim {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .popAnim { animation: popAnim 0.3s forwards; }
+
+  @keyframes popAnim {
+    to { opacity: 0; transform: translateY(-15px); }
+  }
+
+  #topDisplay {
+    margin-top: 15px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #111;
+    min-height: 24px;
+  }
+
+  #msg {
+    margin-top: 14px;
+    font-weight: 600;
+    font-size: 16px;
+    color: darkred;
+    min-height: 22px;
+  }
+</style>
+</head>
+<body>
+
+<div class="main">
+  <h2>Stack Operations Visualizer</h2>
+
+  <input type="text" id="valueInput" placeholder="Enter value to push">
+
+  <button onclick="push()">Push</button>
+  <button onclick="pop()">Pop</button>
+  <button onclick="peek()">Peek Top</button>
+
+  <div class="stack-container">
+    <div id="stack"></div>
+  </div>
+
+  <div id="topDisplay"></div>
+  <div id="msg"></div>
+</div>
+
+<script>
+  let stack = [];
+  const MAX = 5;
+
+  const stackDiv = document.getElementById("stack");
+  const inputBox = document.getElementById("valueInput");
+  const msg = document.getElementById("msg");
+  const topDisplay = document.getElementById("topDisplay");
+
+  function render() {
+    stackDiv.innerHTML = "";
+    msg.textContent = "";
+    for (let v of stack) {
+      let b = document.createElement("div");
+      b.className = "block";
+      b.textContent = v;
+      stackDiv.appendChild(b);
+    }
+  }
+
+  function push() {
+    let val = inputBox.value.trim();
+    if (!val) {
+      msg.textContent = "⚠ Please enter a value!";
+      return;
+    }
+    if (stack.length >= MAX) {
+      msg.textContent = "⚠ Overflow! Stack is full.";
+      return;
+    }
+    stack.push(val);
+    inputBox.value = "";
+    render();
+  }
+
+  function pop() {
+    if (stack.length === 0) {
+      msg.textContent = "⚠ Underflow! Stack is empty.";
+      topDisplay.textContent = "";
+      return;
+    }
+    let last = stackDiv.lastElementChild;
+    last.classList.add("popAnim");
+    setTimeout(() => {
+      stack.pop();
+      render();
+    }, 300);
+  }
+
+  function peek() {
+    if (stack.length === 0) {
+      msg.textContent = "⚠ Stack empty!";
+      topDisplay.textContent = "";
+      return;
+    }
+    topDisplay.textContent = `Top Element: ${stack[stack.length - 1]}`;
+  }
+
+  render();
+</script>
+
+</body>
+</html>
